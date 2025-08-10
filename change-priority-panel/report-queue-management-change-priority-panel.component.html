@@ -1,0 +1,50 @@
+<div class="row pad-5px">
+  <div class="col-6"></div>
+  <div class="col-6 text-right d-flex justify-content-end">
+    <athena-button [buttonType]="'tertiary'" class="mr-2" (onClickEvent)="reset()">{{ 'buttons.reset' | translate }}</athena-button>
+    <athena-button [buttonType]="'primary'" (onClickEvent)="save()">{{ 'buttons.save' | translate }}</athena-button>
+  </div>
+</div>
+<div class="queue-container">
+  <div class="queue-column" *ngFor="let queue of displayedQueues" [@fadeAnimation]>
+    <h3>
+      {{ getQueueName(queue) }}
+    </h3>
+
+    <div style="position: relative" class="queue-list" [id]="queue"
+      [@listAnimation]="{
+        value: this[queue].length,
+        params: {
+          leaveX: queue === 'prioritized' ? '-50px' : '50px',
+          enterX: queue === 'manual' ? '-50px' : '50px'
+        }
+      }"
+      cdkDropList
+      [cdkDropListData]="this[queue]"
+      [cdkDropListConnectedTo]="getConnectedQueues(queue)"
+      (cdkDropListDropped)="drop($event, queue)">
+      <athena-button class="move-selected-floating-icon"
+        *ngIf="visibleMoveQueueButton && ['manual', 'prioritized'].includes(queue) && getSelectedItemsInQueue(queue).length > 0"
+        [ngbTooltip]="i18Path + (queue === 'manual' ? 'moveToVIP' : 'moveToManual') | translate"
+        [ngClass]="{ 'left-align': queue === 'prioritized' }"
+        [placement]="'top'"
+        (click)="moveSelectedItems(queue)">
+        <i class="fa-solid fa-circle-arrow-{{queue === 'manual' ? 'right' : 'left'}}"></i>
+      </athena-button>
+      <div cdkDrag #queueItem
+        class="queue-item"
+        *ngFor="let item of this[queue]; let i = index; trackBy: trackByFn"
+        [class.selected]="selectedItems.has(item.id.toString())"
+        [class.is-flashing]="flashedItemIds.has(item.id.toString())"
+        (click)="toggleSelection(queue, item.id.toString(), $event)">
+        <span class="drag-handle" cdkDragHandle>☰</span>
+        <span class="item-label" cdkDragHandle>{{ item.reportName }}</span>
+
+        <div class="item-actions" (click)="$event.stopPropagation()">
+          <athena-button [iconClass]="'fa-solid fa-circle-arrow-up'" [ngbTooltip]="i18Path + 'moveToTop' | translate" placement="top" (click)="moveToTop(queue, i)"></athena-button>
+          <athena-button [iconClass]="'fa-solid fa-circle-arrow-down'" [ngbTooltip]="i18Path + 'moveToBottom' | translate" placement="top" (click)="moveToBottom(queue, i)"></athena-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

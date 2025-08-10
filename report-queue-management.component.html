@@ -1,0 +1,15 @@
+<athena-layout>
+  <athena-layout-area [size]="50" [order]="1">
+    <athena-layout direction="vertical">
+      <athena-layout-area [size]="30" [order]="1" [header]="'report-queue-management.queuePanelTitle' | translate">
+        <selector-report-queue-management-data-panel (selectedQueue)="onSelectedQueue($event)"></selector-report-queue-management-data-panel>
+      </athena-layout-area>
+      <athena-layout-area [size]="70" [order]="2" [header]="'report-queue-management.detailPanelTitle' | translate">
+        <selector-report-queue-management-detail-panel (changePriority)="onChangePriority()" (moveQueue)="onMoveQueue()"></selector-report-queue-management-detail-panel>
+      </athena-layout-area>
+    </athena-layout>
+  </athena-layout-area>
+  <athena-layout-area [size]="50" [order]="2" [header]="'report-queue-management.selectedPanelTitle' | translate">
+    <selector-report-queue-management-change-priority-panel (saveComplete)="onSaveComplete()"></selector-report-queue-management-change-priority-panel>
+  </athena-layout-area>
+</athena-layout>

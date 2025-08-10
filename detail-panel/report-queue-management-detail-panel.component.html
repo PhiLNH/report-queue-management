@@ -1,0 +1,20 @@
+<athena-grid
+	[isShownCheckbox]="false"
+	[isShownColConfig]="true"
+	[isShownButtonBar]="true"
+	[columns]="colDefs"
+	[fitColumn]="true"
+	[rows]="reportQueueManagementService.queueDetails$ | async">
+	<athena-button
+		[iconClass]="'fa-solid fa-arrows-up-down'"
+		[buttonType]="'tertiary'"
+		(onClickEvent)="onChangePriority()">
+		{{ reportQueueManagementService.i18Path + 'changePriority' | translate }}
+	</athena-button>
+	<athena-button
+		[iconClass]="'fa-solid fa-arrow-right-arrow-left'"
+		[buttonType]="'tertiary'"
+		(onClickEvent)="onMoveQueue()">
+		{{ reportQueueManagementService.i18Path + 'moveQueue' | translate }}
+	</athena-button>
+</athena-grid>

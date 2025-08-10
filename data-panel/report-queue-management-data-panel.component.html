@@ -1,0 +1,10 @@
+<athena-grid
+	[tableType]="'selection'"
+	[isShownCheckbox]="false"
+	[isShownColConfig]="true"
+	[isShownButtonBar]="true"
+	[fitColumn]="true"
+	[columns]="colDefs"
+	[rows]="reportQueueManagementService.queues$ | async"
+	(rowClicked)="onSelectedRows($event)">
+</athena-grid>
